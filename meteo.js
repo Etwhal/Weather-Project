@@ -32,8 +32,8 @@ async function fetchData() {
 
 function displayData(data) {
     console.log(data);
-    const icon_weather = data.weather[0].icon + "@2x.png";
-    
+    const icon_weather = data.weather[0].icon + ".png";
+
     document.getElementById("City").innerText += " " + data.name;
     document.getElementById("degrees").innerText = data.main.temp + "°c";
     document.getElementById("weather_logo").src = "https://openweathermap.org/payload/api/media/file/" + icon_weather;

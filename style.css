@@ -1,0 +1,10 @@
+.Infos {
+    position: relative;
+
+    border: 2px solid black;
+    border-radius: .5em;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
