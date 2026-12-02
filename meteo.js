@@ -26,6 +26,7 @@ async function fetchData() {
 
     const result = await response.json();
     displayData(result);
+    console.log(result.timezone);
   } catch (error) {
     console.error(error.message);
   }
@@ -40,18 +41,25 @@ function displayData(data) {
     Math.trunc(data.main.temp) + "°c";
   document.getElementById("weather_logo").src =
     "https://openweathermap.org/payload/api/media/file/" + icon_weather;
-}
 
-/*document.querySelector("button").addEventListener("click", function() {
-    fetchData();
-});*/
+  setCurrentTime(data.timezone);
+}
 
 loadJSON();
 
-function setCurrentTime() {
-  var currentTime = new Date();
-  document.getElementById("currentTime").innerText +=
-    " " + currentTime.getHours() + "h" + currentTime.getMinutes();
+function setCurrentTime(data) {
+  let currentTime = new Date();
+
+  let h = currentTime.getUTCHours();
+  let m = currentTime.getMinutes();
+
+  h += Math.round(data / 3600);
+
+  if (m < 9) {
+    m = "0" + m;
+  }
+
+  document.getElementById("currentTime").innerText += " " + h + "h" + m;
 }
 
-setCurrentTime();
+/*setCurrentTime();*/
