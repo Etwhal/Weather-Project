@@ -1,0 +1,43 @@
+var jsonDATA;
+
+async function loadJSON() {
+    try {
+        response = await fetch("./config.json");
+        if (!response.ok) {
+            throw new Error(`Response status : ${response.status}`);
+        }
+        jsonDATA = await response.json( );
+        } catch (error) {
+            console.error(error.message);
+    }
+}
+
+async function fetchData() {
+    let city_name = jsonDATA.city_name;
+    let api_key = jsonDATA.api_key;
+    const url = `https://api.openweathermap.org/data/2.5/weather?q=${city_name}&appid=${api_key}&units=metric`;    
+    try {
+        const response = await fetch(url);
+        if (!response.ok) {
+            document.getElementById("test").innerText = response.status
+            throw new Error(`Response status : ${response.status}`);
+        }
+
+        const result = await response.json();
+        displayData(result);
+    } catch (error) {
+        console.error(error.message);
+    }
+}
+
+function displayData(data) {
+    console.log(data);
+    document.getElementById("City").innerText += " " + data.name;
+    document.getElementById("degrees").innerText = data.main.temp + "°c";
+}
+
+document.querySelector("button").addEventListener("click", function() {
+    fetchData();
+});
+
+loadJSON();
