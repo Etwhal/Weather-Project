@@ -1,10 +1,22 @@
+body {
+  background-color: aliceblue;
+}
+
+#Information {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .Infos {
-    position: relative;
+  border: 2px solid black;
+  border-radius: 0.5em;
 
-    border: 2px solid black;
-    border-radius: .5em;
+  background-color: lightcoral;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  padding: 20px;
+}
+
+.delimiter {
+  margin: 1em;
 }

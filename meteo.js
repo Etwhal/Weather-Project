@@ -1,46 +1,57 @@
 var jsonDATA;
 
 async function loadJSON() {
-    try {
-        response = await fetch("./config.json");
-        if (!response.ok) {
-            throw new Error(`Response status : ${response.status}`);
-        }
-        jsonDATA = await response.json( );
-        } catch (error) {
-            console.error(error.message);
+  try {
+    response = await fetch("./config.json");
+    if (!response.ok) {
+      throw new Error(`Response status : ${response.status}`);
     }
+    jsonDATA = await response.json();
+  } catch (error) {
+    console.error(error.message);
+  }
+  fetchData();
 }
 
 async function fetchData() {
-    let city_name = jsonDATA.city_name;
-    let api_key = jsonDATA.api_key;
-    const url = `https://api.openweathermap.org/data/2.5/weather?q=${city_name}&appid=${api_key}&units=metric`;    
-    try {
-        const response = await fetch(url);
-        if (!response.ok) {
-            document.getElementById("test").innerText = response.status
-            throw new Error(`Response status : ${response.status}`);
-        }
-
-        const result = await response.json();
-        displayData(result);
-    } catch (error) {
-        console.error(error.message);
+  let city_name = jsonDATA.city_name;
+  let api_key = jsonDATA.api_key;
+  const url = `https://api.openweathermap.org/data/2.5/weather?q=${city_name}&appid=${api_key}&units=metric`;
+  try {
+    const response = await fetch(url);
+    if (!response.ok) {
+      document.getElementById("test").innerText = response.status;
+      throw new Error(`Response status : ${response.status}`);
     }
+
+    const result = await response.json();
+    displayData(result);
+  } catch (error) {
+    console.error(error.message);
+  }
 }
 
 function displayData(data) {
-    console.log(data);
-    const icon_weather = data.weather[0].icon + ".png";
+  console.log(data);
+  const icon_weather = data.weather[0].icon + ".png";
 
-    document.getElementById("City").innerText += " " + data.name;
-    document.getElementById("degrees").innerText = data.main.temp + "°c";
-    document.getElementById("weather_logo").src = "https://openweathermap.org/payload/api/media/file/" + icon_weather;
+  document.getElementById("City").innerText += " " + data.name;
+  document.getElementById("degrees").innerText =
+    Math.trunc(data.main.temp) + "°c";
+  document.getElementById("weather_logo").src =
+    "https://openweathermap.org/payload/api/media/file/" + icon_weather;
 }
 
-document.querySelector("button").addEventListener("click", function() {
+/*document.querySelector("button").addEventListener("click", function() {
     fetchData();
-});
+});*/
 
 loadJSON();
+
+function setCurrentTime() {
+  var currentTime = new Date();
+  document.getElementById("currentTime").innerText +=
+    " " + currentTime.getHours() + "h" + currentTime.getMinutes();
+}
+
+setCurrentTime();
