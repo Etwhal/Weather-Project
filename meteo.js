@@ -45,7 +45,7 @@ function displayData(data) {
   setCurrentTime(data.timezone);
 }
 
-loadJSON();
+/*loadJSON();*/
 
 function setCurrentTime(data) {
   let currentTime = new Date();
@@ -65,5 +65,7 @@ function setCurrentTime(data) {
 
   document.getElementById("currentTime").innerText += " " + h + "h" + m;
 }
+
+loadJSON();
 
 /*setCurrentTime();*/
