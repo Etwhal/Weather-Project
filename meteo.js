@@ -53,7 +53,11 @@ function setCurrentTime(data) {
   let h = currentTime.getUTCHours();
   let m = currentTime.getMinutes();
 
-  h += Math.round(data / 3600);
+  h += Math.round(data / 3600) % 24;
+
+  if (h < 9) {
+    h = "0" + h;
+  }
 
   if (m < 9) {
     m = "0" + m;
